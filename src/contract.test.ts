@@ -357,6 +357,32 @@ describe('fixed booking contract developer kit', () => {
         extra: 'unknown',
       }),
     ).toBe(false)
+    // Opt-in additions: booking context and fixed start times.
+    expect(
+      ajv.validate(toJsonSchema(CUSTOM_API_ROUTES.bookings.request), {
+        ...(examples.bookings.request as object),
+        context: {
+          channel: 'sms',
+          conversationId: 'lead-1',
+          contactId: 'contact-1',
+        },
+      }),
+      JSON.stringify(ajv.errors),
+    ).toBe(true)
+    const describe = examples.describe.response as {
+      services: Record<string, unknown>[]
+    }
+    expect(
+      ajv.validate(toJsonSchema(CUSTOM_API_ROUTES.describe.response), {
+        ...describe,
+        services: describe.services.map((service) => ({
+          ...service,
+          timeDisplay: 'start_time',
+        })),
+        capabilities: { bookingContext: true },
+      }),
+      JSON.stringify(ajv.errors),
+    ).toBe(true)
     expect(
       ajv.validate(toJsonSchema(CUSTOM_API_ROUTES.bookingStatus.request), {}),
     ).toBe(false)

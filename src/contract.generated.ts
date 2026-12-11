@@ -52,7 +52,15 @@ export const CustomApiIntakeFieldSchema = z.discriminatedUnion('type', [
       maximum: z.number().finite(),
     })
     .strict(),
-  z.object({ ...fieldBase, type: z.literal('boolean') }).strict(),
+  z
+    .object({
+      ...fieldBase,
+      type: z.literal('boolean'),
+      // Optional customer-facing terms to include in the final booking summary.
+      // Without this, the agent can use terms from existing company instructions.
+      approvalText: z.string().trim().min(1).max(1000).optional(),
+    })
+    .strict(),
   z
     .object({
       ...fieldBase,
@@ -78,6 +86,9 @@ export const CustomApiServiceSchema = z
     name: z.string().trim().min(1).max(200),
     description: z.string().max(2000).optional(),
     fields: z.array(CustomApiIntakeFieldSchema).max(50),
+    // start_time: a fixed-time appointment (such as a video estimate) shows
+    // customers only its start; the slot's end stays the scheduled end.
+    timeDisplay: z.enum(['arrival_window', 'start_time']).optional(),
   })
   .strict()
   .superRefine((service, ctx) => {
@@ -126,6 +137,12 @@ export const CustomApiDescribeResponseSchema = z
         teamNotification: z.enum(['customer_system', 'leadtruffle', 'none']),
       })
       .strict(),
+    // Opt-in additions. LeadTruffle sends a booking request's context only
+    // when the system declares it, so older adapters keep working.
+    capabilities: z
+      .object({ bookingContext: z.boolean().optional() })
+      .strict()
+      .optional(),
   })
   .strict()
   .refine(
@@ -247,6 +264,27 @@ export const CustomApiAvailabilityResponseSchema = z
     'Slot references must be unique',
   )
 
+export const CustomApiBookingChannelSchema = z.enum([
+  'sms',
+  'voice',
+  'webchat',
+  'email',
+  'yelp',
+  'thumbtack',
+  'meta_messenger',
+])
+// Where the booking came from. Sent only to systems that declare
+// capabilities.bookingContext.
+export const CustomApiBookingContextSchema = z
+  .object({
+    channel: CustomApiBookingChannelSchema,
+    // The LeadTruffle conversation (lead inquiry); webhooks call it leadId.
+    conversationId: opaqueId,
+    // The LeadTruffle contact; webhooks call it clientId.
+    contactId: opaqueId.optional(),
+  })
+  .strict()
+
 export const CustomApiBookingRequestSchema =
   CustomApiServiceabilityRequestSchema.extend({
     contractRevision: z.literal(CUSTOM_API_CONTRACT_REVISION),
@@ -268,6 +306,7 @@ export const CustomApiBookingRequestSchema =
         (value) => Boolean(value.email || value.phone),
         'Provide an email or phone number',
       ),
+    context: CustomApiBookingContextSchema.optional(),
   })
 export const CustomApiBookingStatusRequestSchema = z.union([
   z.object({ idempotencyKey: z.string().min(1).max(200) }).strict(),

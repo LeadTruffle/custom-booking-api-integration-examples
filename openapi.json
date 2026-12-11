@@ -200,6 +200,11 @@
                                     "type": {
                                       "type": "string",
                                       "const": "boolean"
+                                    },
+                                    "approvalText": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 1000
                                     }
                                   },
                                   "required": [
@@ -276,6 +281,13 @@
                                 }
                               ]
                             }
+                          },
+                          "timeDisplay": {
+                            "type": "string",
+                            "enum": [
+                              "arrival_window",
+                              "start_time"
+                            ]
                           }
                         },
                         "required": [
@@ -310,6 +322,15 @@
                         "customerConfirmation",
                         "teamNotification"
                       ],
+                      "additionalProperties": false
+                    },
+                    "capabilities": {
+                      "type": "object",
+                      "properties": {
+                        "bookingContext": {
+                          "type": "boolean"
+                        }
+                      },
                       "additionalProperties": false
                     }
                   },
@@ -1416,6 +1437,38 @@
                     },
                     "required": [
                       "name"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "context": {
+                    "type": "object",
+                    "properties": {
+                      "channel": {
+                        "type": "string",
+                        "enum": [
+                          "sms",
+                          "voice",
+                          "webchat",
+                          "email",
+                          "yelp",
+                          "thumbtack",
+                          "meta_messenger"
+                        ]
+                      },
+                      "conversationId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "contactId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      }
+                    },
+                    "required": [
+                      "channel",
+                      "conversationId"
                     ],
                     "additionalProperties": false
                   }

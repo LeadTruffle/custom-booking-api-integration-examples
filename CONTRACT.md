@@ -45,6 +45,22 @@ changes. Arrival windows are not job duration. The generated example deliberatel
 crosses the daylight-saving fallback: the two local 01:30 times are different
 instants, one hour apart.
 
+## Optional: fixed start times and booking context
+
+Both are opt-in through `GET /v1/describe`. An adapter that declares neither
+keeps working unchanged.
+
+- `services[].timeDisplay`: `arrival_window` (the default) or `start_time`. Use
+  `start_time` for appointments that begin at a fixed time, such as a video
+  estimate. LeadTruffle then shows customers only the start time. Still return a
+  full `arrivalWindow`; its end is the scheduled end.
+- `capabilities.bookingContext: true`: LeadTruffle adds `context` to booking
+  requests, with `channel` (`sms`, `voice`, `webchat`, `email`, `yelp`,
+  `thumbtack` or `meta_messenger`), `conversationId` (the LeadTruffle
+  conversation, which change-request webhooks call `leadId`) and, when known,
+  `contactId` (webhooks call it `clientId`). Deploy support for `context` before
+  declaring it. It is part of the request bound to the idempotency key.
+
 ## Atomic creation and durable idempotency
 
 Within the authenticated customer account, bind the idempotency key to the entire
@@ -99,3 +115,10 @@ unnecessary personal data in public errors or diagnostics. Declare notification
 ownership accurately so later integration does not send duplicate confirmations.
 Cancellation, rescheduling, payments and CRM-wide synchronization are outside
 this contract.
+
+To receive customers' cancellation and reschedule requests, register an
+`APPOINTMENT_CHANGE_REQUESTED` webhook with the LeadTruffle API. It carries
+your `bookingId` as `bookingTarget.externalBookingId` and the current
+appointment time when known; LeadTruffle does not change the appointment. See
+the [webhooks guide](https://api-docs.leadtruffle.com/guides/webhooks/) and the
+[payload reference](https://api-docs.leadtruffle.com/reference/#tag/webhooks/POST/v2/pub/webhooks).
