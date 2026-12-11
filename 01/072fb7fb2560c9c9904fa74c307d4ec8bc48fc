@@ -1,0 +1,25 @@
+CONTRACT.md
+  s_54ce22eb5c855d::t_56a37793442e06 48-63,118-124
+openapi.json
+  s_54ce22eb5c855d::t_ec21d38e5eff2b 203-207,284-290,326-334,1442-1473
+src/contract.generated.ts
+  s_54ce22eb5c855d::t_24d4c6b739bbab 55-63,89-91,140-145,267-287,309
+src/contract.test.ts
+  s_54ce22eb5c855d::t_44f3012208d6f9 360-385
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "01072fb7fb2560c9c9904fa74c307d4ec8bc48fc",
+  "prompts": {},
+  "sessions": {
+    "s_54ce22eb5c855d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1e4016d4-a3ad-4d94-aa7b-fd2f0442cb54",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
