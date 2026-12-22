@@ -116,9 +116,25 @@ ownership accurately so later integration does not send duplicate confirmations.
 Cancellation, rescheduling, payments and CRM-wide synchronization are outside
 this contract.
 
+## Match a later change request to a booking
+
 To receive customers' cancellation and reschedule requests, register an
 `APPOINTMENT_CHANGE_REQUESTED` webhook with the LeadTruffle API. It carries
 your `bookingId` as `bookingTarget.externalBookingId` and the current
 appointment time when known; LeadTruffle does not change the appointment. See
 the [webhooks guide](https://api-docs.leadtruffle.com/guides/webhooks/) and the
 [payload reference](https://api-docs.leadtruffle.com/reference/#tag/webhooks/POST/v2/pub/webhooks).
+
+For example, a customer books by webchat and asks to move the appointment by
+text the next day. Save your confirmed `bookingId` alongside the original
+`context` when available. The webhook's `leadId` identifies the **new text
+conversation** in this example. Match on `bookingTarget.externalBookingId`
+within the correct account when `bookingTarget.bookingProvider` is
+`CUSTOM_API`. If the target is missing or ambiguous, route it for review.
+
+Deduplicate deliveries by `appointmentChangeRequestId`. A later message about
+the same open request can update it without another event. Read the latest
+details with `GET /v2/pub/appointment-change-requests/{requestId}`. After your
+team handles the request, record the outcome with
+`POST /v2/pub/appointment-change-requests/{requestId}/resolve`. These are
+LeadTruffle public API calls, separate from the five routes you implement.

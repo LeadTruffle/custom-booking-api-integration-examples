@@ -1,6 +1,8 @@
 {
   "files": [
     "README.md",
+    "media/custom-booking-api.mp4",
+    "media/custom-booking-api.vtt",
     "LICENSE",
     ".nvmrc",
     ".gitignore",

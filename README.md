@@ -3,8 +3,29 @@
 Revision 1.0 developer kit for a customer-owned booking system. Implement five
 fixed routes below one HTTPS base URL and protect all five with a Bearer API key.
 Your system owns service areas, technician routing, capacity and appointment
-creation. LeadTruffle's production connector, webchat flow and connection UI are
-not enabled by this kit.
+creation. **AI Voice can book during a phone call.** After reading back the
+visit and getting the caller's approval, LeadTruffle submits the booking to your
+adapter. Only a matching confirmation lets the agent tell the caller it is booked.
+Running this kit locally does not connect an account or enable live bookings.
+
+**Building your own CRM or dispatch app?** Start with the
+[implementation prompt](IMPLEMENTATION_PROMPT.md) in your scheduler's repository.
+The [contract](CONTRACT.md) covers both arrival windows and fixed start times,
+optional conversation details and matching a later change request to a booking.
+
+## Watch AI Voice book a roof estimate
+
+In this 42-second narrated example, a homeowner chooses a time over the phone.
+The scheduler checks availability and confirms the appointment after the caller
+says yes. The example uses synthetic voices.
+
+https://github.com/user-attachments/assets/4e6c1e5b-0093-43cb-bbab-6db9bf481458
+
+[Watch with captions](https://www.leadtruffle.co/blog/custom-booking-api/#on-the-phone) ·
+[MP4](media/custom-booking-api.mp4) · [English captions](media/custom-booking-api.vtt)
+
+Already have an adapter? [Open Custom Booking System in LeadTruffle](https://app.leadtruffle.com/external-integrations?search=Custom%20Booking%20System&focus=integration)
+or [follow the setup steps](#connect-and-preview-in-leadtruffle).
 
 ## Get started
 
@@ -118,12 +139,30 @@ This external mode calls **only describe** and validates its schema. It has no
 write mode. Passing this check does not validate bookings, capacity, idempotency,
 delivery or sandbox behavior. Run those checks in your own isolated sandbox with
 synthetic contacts and delivery disabled before asking to enable real booking.
-No external adapter was contacted as part of this kit's implementation.
 
-The example HTTP client supports the loopback fixture. Customer adapters must
-be served over public HTTPS. LeadTruffle connects through its own guarded client;
-connection and sandbox checks do not themselves prove your real booking
-transaction. Complete the isolated tests before enabling real webchat booking.
+## Connect and preview in LeadTruffle
+
+1. Sign in as an administrator or manager and go to **Integrations → External CRMs**.
+   Type **Custom Booking System** in the filter or
+   [open the filtered page](https://app.leadtruffle.com/external-integrations?search=Custom%20Booking%20System&focus=integration).
+2. Choose **Connect**. In **Booking system URL**, enter the public HTTPS base URL
+   including any path prefix (for example, `https://booking.example.com/leadtruffle`,
+   without `/v1/describe`). Enter the account-specific **API key** and choose
+   **Test and connect**. For an existing connection, choose **Setup and testing**.
+3. Use **Test conversation** to preview intake, coverage, available times and
+   approval with sample details. This reads live coverage and availability but
+   simulates appointment creation. It sends no customer messages or team alerts.
+   Test actual creation, capacity and recovery separately in your isolated system.
+4. When ready, turn on **Allow AI to book appointments**. In **AI Booking** or
+   each agent's settings, choose **Custom booking system AI booking** and save.
+   Connection permission and agent selection are separate. You can start with
+   just AI Voice and leave your other agents unchanged.
+
+Supported agents include webchat, SMS, email, Yelp, Thumbtack, Meta Messenger,
+AI Voice and Smart Call Router. Save voice agent or router settings after
+selecting the integration. LeadTruffle confirms a successful booking in the
+conversation. Arrange separate customer email or SMS confirmations in your own
+system if needed. The adapter does not handle payments or general CRM sync.
 
 ## License
 
