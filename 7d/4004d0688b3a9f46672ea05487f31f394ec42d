@@ -1,0 +1,25 @@
+CONTRACT.md
+  s_dfe6a4efdb2fd7::t_555da642f48537 119-120,127-140
+README.md
+  s_dfe6a4efdb2fd7::t_d07cebb875d886 6-28,143-165
+media/custom-booking-api.vtt
+  s_dfe6a4efdb2fd7::t_4bc105eadb5ed0 1-51
+public-files.json
+  s_dfe6a4efdb2fd7::t_ac3463e7231664 4-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7d4004d0688b3a9f46672ea05487f31f394ec42d",
+  "prompts": {},
+  "sessions": {
+    "s_dfe6a4efdb2fd7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29f7f-1ce1-75b3-b4ed-9d8efbc0dc6d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
